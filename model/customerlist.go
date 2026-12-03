@@ -64,7 +64,7 @@ func (s *Store) SearchCompaniesByTags(ownerID uint, f CompanyListFilters) (Compa
 	// Free-text query (expand fields as you like)
 	if q := strings.TrimSpace(f.Query); q != "" {
 		// list of searchable columns
-		searchCols := []string{"name", "land", "ort", "kundennummer"}
+		searchCols := []string{"companies.name", "companies.country", "companies.city", "companies.customer_number"}
 
 		if s.db.Dialector.Name() == "postgres" {
 			p := "%" + q + "%"
