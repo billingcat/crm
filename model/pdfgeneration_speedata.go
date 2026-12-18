@@ -59,7 +59,8 @@ func (s *Store) createZUGFeRDPDFSpeedata(inv *Invoice, ownerID uint, xmlpath str
 		return err
 	}
 
-	p.Version = "5.8.0"
+	p.Version = s.Config.speedataVersion()
+	logger.Info("using speedata Publisher", "version", p.Version)
 
 	userAssetsDir := filepath.Join(s.Config.Basedir, "assets", "userassets", fmt.Sprintf("owner%d", ownerID))
 

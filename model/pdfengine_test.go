@@ -48,3 +48,23 @@ func TestResolvePDFEngine(t *testing.T) {
 		})
 	}
 }
+
+// TestSpeedataVersion checks that config.toml can override the speedata
+// Publisher version and that the default applies otherwise.
+func TestSpeedataVersion(t *testing.T) {
+	testcases := []struct {
+		configured string
+		want       string
+	}{
+		{"", DefaultSpeedataVersion},
+		{"  ", DefaultSpeedataVersion},
+		{"5.1.28", "5.1.28"},
+		{"latest", "latest"},
+	}
+	for _, tc := range testcases {
+		cfg := &Config{PublishingServerVersion: tc.configured}
+		if got := cfg.speedataVersion(); got != tc.want {
+			t.Errorf("speedataVersion() with %q = %q, want %q", tc.configured, got, tc.want)
+		}
+	}
+}

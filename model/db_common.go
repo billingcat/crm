@@ -2,6 +2,7 @@ package model
 
 import (
 	"fmt"
+	"strings"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -30,10 +31,24 @@ type Config struct {
 	Port                     int
 	PublishingServerAddress  string
 	PublishingServerUsername string
+	PublishingServerVersion  string // speedata Publisher version, empty: DefaultSpeedataVersion
 	RegistrationAllowed      bool
 	Servers                  map[string]server
 	SP                       string
 	XMLDir                   string
+}
+
+// DefaultSpeedataVersion is the speedata Publisher version requested from the
+// publishing server unless Config.PublishingServerVersion overrides it.
+const DefaultSpeedataVersion = "5.8.0"
+
+// speedataVersion returns the speedata Publisher version to request from the
+// publishing server.
+func (c *Config) speedataVersion() string {
+	if v := strings.TrimSpace(c.PublishingServerVersion); v != "" {
+		return v
+	}
+	return DefaultSpeedataVersion
 }
 
 // MinCookieSecretLen is the minimum length of Config.CookieSecret. The secret
